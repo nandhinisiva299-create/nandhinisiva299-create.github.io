@@ -26,25 +26,25 @@
             theme: {
                 extend: {
                     colors: {
-                        canvas: '#F7F5F0',
+                        canvas: '#F6F4EF',
                         surface: '#FFFFFF',
-                        stone: '#EFECE5',
+                        stone: '#ECE8DF',
                         ink: {
-                            DEFAULT: '#1C1F26',
-                            secondary: '#4A505C',
+                            DEFAULT: '#14171D',
+                            secondary: '#4B525E',
                             muted: '#6E7480'
                         },
                         navy: {
-                            DEFAULT: '#14233C',
-                            deep: '#0D182A',
-                            light: '#233758',
+                            DEFAULT: '#0F1D33',
+                            deep: '#091322',
+                            light: '#1E3150',
                             soft: '#EBF0F6'
                         },
                         sand: {
-                            DEFAULT: '#B8A286',
-                            muted: '#C8B8A2',
-                            border: '#E2DBD0',
-                            tint: '#F2ECE2'
+                            DEFAULT: '#A99070',
+                            muted: '#C4B39A',
+                            border: '#DED7CB',
+                            tint: '#F0EAE0'
                         }
                     },
                     fontFamily: {
@@ -53,9 +53,9 @@
                         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
                     },
                     boxShadow: {
-                        subtle: '0 1px 2px rgba(20, 35, 60, 0.04), 0 4px 16px rgba(20, 35, 60, 0.04)',
-                        card: '0 2px 6px rgba(20, 35, 60, 0.04), 0 12px 28px -8px rgba(20, 35, 60, 0.07)',
-                        elevated: '0 18px 44px -12px rgba(20, 35, 60, 0.14)'
+                        subtle: '0 1px 2px rgba(15, 29, 51, 0.03), 0 6px 20px -6px rgba(15, 29, 51, 0.05)',
+                        card: '0 2px 8px rgba(15, 29, 51, 0.035), 0 18px 40px -14px rgba(15, 29, 51, 0.09)',
+                        elevated: '0 28px 64px -18px rgba(9, 19, 34, 0.22)'
                     }
                 }
             }
@@ -65,88 +65,353 @@
     <style>
         html {
             scroll-padding-top: 84px;
+            scroll-behavior: smooth;
         }
         body {
-            background-color: #F7F5F0;
-            color: #1C1F26;
+            background-color: #F6F4EF;
+            color: #14171D;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
-        /* Subtle scroll reveal */
+        /* Tabular numerals for crisp metrics */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ===================================================================== */
+        /* SUBTLE AMBIENT BACKGROUND MOTION                                      */
+        /* ===================================================================== */
+        .ambient-wash {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            filter: blur(90px);
+            will-change: transform;
+        }
+        .ambient-wash-hero-a {
+            width: 520px;
+            height: 520px;
+            top: -160px;
+            right: -120px;
+            background: radial-gradient(circle, rgba(169, 144, 112, 0.16) 0%, rgba(169, 144, 112, 0) 70%);
+            animation: gentleDriftA 22s ease-in-out infinite alternate;
+        }
+        .ambient-wash-hero-b {
+            width: 440px;
+            height: 440px;
+            bottom: -140px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(15, 29, 51, 0.06) 0%, rgba(15, 29, 51, 0) 70%);
+            animation: gentleDriftB 28s ease-in-out infinite alternate;
+        }
+        .ambient-wash-navy {
+            width: 560px;
+            height: 560px;
+            top: -180px;
+            right: -140px;
+            background: radial-gradient(circle, rgba(169, 144, 112, 0.14) 0%, rgba(169, 144, 112, 0) 68%);
+            animation: gentleDriftA 26s ease-in-out infinite alternate;
+        }
+        @keyframes gentleDriftA {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-44px, 32px, 0) scale(1.07); }
+        }
+        @keyframes gentleDriftB {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(38px, -28px, 0) scale(1.05); }
+        }
+
+        /* Subtle editorial architectural hairlines behind hero */
+        .hero-grid-aura {
+            background-image:
+                linear-gradient(to right, rgba(15, 29, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 29, 51, 0.03) 1px, transparent 1px);
+            background-size: 96px 96px;
+            mask-image: radial-gradient(ellipse 75% 70% at 72% 45%, rgba(0,0,0,0.9) 0%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 70% at 72% 45%, rgba(0,0,0,0.9) 0%, transparent 72%);
+        }
+
+        /* ===================================================================== */
+        /* HERO ENTRANCE CHOREOGRAPHY                                            */
+        /* ===================================================================== */
+        .hero-enter {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0);
+            animation: heroReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-enter-delay-1 { animation-delay: 0.08s; }
+        .hero-enter-delay-2 { animation-delay: 0.16s; }
+        .hero-enter-delay-3 { animation-delay: 0.24s; }
+        .hero-enter-delay-4 { animation-delay: 0.32s; }
+        .hero-enter-delay-5 { animation-delay: 0.42s; }
+        .hero-portrait-enter {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0) scale(0.98);
+            animation: heroPortraitReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+        }
+        @keyframes heroReveal {
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes heroPortraitReveal {
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        /* ===================================================================== */
+        /* SCROLL-TRIGGERED REVEALS & STAGGER                                    */
+        /* ===================================================================== */
         .reveal-item {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate3d(0, 24px, 0);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-item.is-visible {
             opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Subtle staggered child entrance */
+        [data-stagger] > * {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .is-visible [data-stagger] > *,
+        [data-stagger].stagger-ready > * {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        [data-stagger] > *:nth-child(1) { transition-delay: 0.04s; }
+        [data-stagger] > *:nth-child(2) { transition-delay: 0.10s; }
+        [data-stagger] > *:nth-child(3) { transition-delay: 0.16s; }
+        [data-stagger] > *:nth-child(4) { transition-delay: 0.22s; }
+        [data-stagger] > *:nth-child(5) { transition-delay: 0.28s; }
+        [data-stagger] > *:nth-child(6) { transition-delay: 0.34s; }
+        [data-stagger] > *:nth-child(n+7) { transition-delay: 0.38s; }
+
+        /* Dynamic JS card entrance animation on filter change */
+        .card-appear {
+            animation: cardAppear 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translate3d(0, 12px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        /* ===================================================================== */
+        /* SOPHISTICATED BUTTON INTERACTIONS                                     */
+        /* ===================================================================== */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, background-color 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 20%, rgba(196, 179, 154, 0.22) 50%, transparent 80%);
+            transform: translateX(-120%);
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px -10px rgba(15, 29, 51, 0.42);
+        }
+        .btn-primary:hover::before {
+            transform: translateX(120%);
+        }
+        .btn-primary:active {
             transform: translateY(0);
         }
-        @media (prefers-reduced-motion: reduce) {
-            .reveal-item {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-            html {
-                scroll-behavior: auto;
-            }
+        .btn-primary svg,
+        .btn-primary .btn-arrow {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-primary:hover svg,
+        .btn-primary:hover .btn-arrow {
+            transform: translateX(3px);
         }
 
-        /* Refined scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F7F5F0; }
-        ::-webkit-scrollbar-thumb {
-            background: #CEC4B5;
-            border-radius: 9999px;
-            border: 2px solid #F7F5F0;
-        }
-        ::-webkit-scrollbar-thumb:hover { background: #14233C; }
-
-        /* Accessible focus ring */
-        :focus-visible {
-            outline: 2px solid #14233C;
-            outline-offset: 2px;
-        }
-
-        /* Active nav underline */
-        .nav-link {
+        .btn-secondary {
             position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, color 0.3s ease;
         }
-        .nav-link::after {
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: #0F1D33;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            color: #FFFFFF;
+            border-color: #0F1D33;
+        }
+        .btn-secondary:hover::before {
+            transform: scaleY(1);
+        }
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        /* Elegant animated text link underline */
+        .link-underline {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .link-underline::after {
             content: '';
             position: absolute;
             left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 1.5px;
-            background-color: #14233C;
-            transition: width 0.25s ease;
-        }
-        .nav-link:hover::after,
-        .nav-link.is-active::after {
+            bottom: -2px;
             width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .nav-link.is-active {
-            color: #14233C;
+        .link-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
         }
 
-        /* Clean hairline rule helper */
-        .editorial-rule {
-            height: 1px;
-            background-color: #E2DBD0;
+        /* ===================================================================== */
+        /* ANIMATED NAVIGATION INDICATOR                                         */
+        /* ===================================================================== */
+        #navbar {
+            transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        #navbar.is-scrolled {
+            background-color: rgba(246, 244, 239, 0.94);
+            box-shadow: 0 8px 30px -18px rgba(15, 29, 51, 0.16);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-link.is-active {
+            color: #0F1D33;
+        }
+        #nav-indicator {
+            position: absolute;
+            bottom: 0;
+            height: 1.5px;
+            background-color: #0F1D33;
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), width 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        /* Editorial underline filter tabs */
+        .filter-tab-clean {
+            position: relative;
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid transparent;
+            padding: 0.45rem 0.15rem;
+            transition: color 0.25s ease, border-color 0.3s ease;
+        }
+        .filter-tab-clean:hover {
+            color: #0F1D33;
+        }
+        .filter-tab-clean.active {
+            color: #0F1D33;
+            border-bottom-color: #0F1D33;
+        }
+
+        /* Subtle editorial hover lift for hairline columns */
+        .editorial-pillar {
+            position: relative;
+            padding-top: 1.5rem;
+            border-top: 1px solid #DED7CB;
+            transition: border-color 0.35s ease;
+        }
+        .editorial-pillar::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: #0F1D33;
+            transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-pillar:hover::before {
+            width: 100%;
+        }
+
+        /* Minimal underline form inputs */
+        .editorial-input {
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #D6CEC1;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+            transition: border-color 0.3s ease;
+        }
+        .editorial-input:focus {
+            outline: none;
+            border-bottom-color: #0F1D33;
+            box-shadow: 0 1px 0 0 #0F1D33;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #F6F4EF; }
+        ::-webkit-scrollbar-thumb {
+            background: #CBC1B2;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #0F1D33; }
+
+        /* Accessible focus ring */
+        :focus-visible {
+            outline: 2px solid #0F1D33;
+            outline-offset: 3px;
         }
 
         /* Modal entrance */
         .modal-panel {
-            animation: modalFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: modalFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes modalFade {
-            from { opacity: 0; transform: translateY(10px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        /* Reduced motion respect */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-item,
+            .hero-enter,
+            .hero-portrait-enter,
+            [data-stagger] > *,
+            .card-appear {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+            .ambient-wash {
+                animation: none !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
         }
     </style>
 </head>
@@ -158,49 +423,50 @@
     <!-- ========================================================================= -->
     <!-- STICKY NAVIGATION BAR                                                     -->
     <!-- ========================================================================= -->
-    <header id="navbar" class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-sand-border/80 transition-all duration-200">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between gap-6">
+    <header id="navbar" class="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md border-b border-sand-border/70">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-[74px] flex items-center justify-between gap-6">
             <!-- Brand Wordmark -->
-            <a href="#home" class="font-serif text-xl sm:text-[22px] font-semibold tracking-tight text-navy hover:text-navy-light transition-colors whitespace-nowrap">
+            <a href="#home" class="font-serif text-xl sm:text-[22px] font-semibold tracking-[-0.015em] text-navy hover:text-navy-light transition-colors whitespace-nowrap">
                 Nandhini Sivakumar<span class="text-sand">.</span>
             </a>
 
-            <!-- Primary Desktop Navigation -->
-            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-ink-secondary tracking-[0.01em]">
-                <a href="#home" class="nav-link hover:text-navy transition-colors py-1">Home</a>
-                <a href="#about" class="nav-link hover:text-navy transition-colors py-1">About</a>
-                <a href="#experience" class="nav-link hover:text-navy transition-colors py-1">Experience</a>
-                <a href="#projects" class="nav-link hover:text-navy transition-colors py-1">Projects</a>
-                <a href="#academics" class="nav-link hover:text-navy transition-colors py-1">Academics</a>
-                <a href="#blog" class="nav-link hover:text-navy transition-colors py-1">Blog</a>
-                <a href="#skills" class="nav-link hover:text-navy transition-colors py-1">Skills</a>
-                <a href="#contact" class="nav-link hover:text-navy transition-colors py-1">Contact</a>
+            <!-- Primary Desktop Navigation with Sliding Indicator -->
+            <nav id="desktop-nav" aria-label="Primary Navigation" class="relative hidden lg:flex items-center gap-8 text-[12.5px] font-medium text-ink-secondary tracking-[0.02em] py-1">
+                <a href="#home" class="nav-link hover:text-navy py-1.5">Home</a>
+                <a href="#about" class="nav-link hover:text-navy py-1.5">About</a>
+                <a href="#experience" class="nav-link hover:text-navy py-1.5">Experience</a>
+                <a href="#projects" class="nav-link hover:text-navy py-1.5">Projects</a>
+                <a href="#academics" class="nav-link hover:text-navy py-1.5">Academics</a>
+                <a href="#blog" class="nav-link hover:text-navy py-1.5">Blog</a>
+                <a href="#skills" class="nav-link hover:text-navy py-1.5">Skills</a>
+                <a href="#contact" class="nav-link hover:text-navy py-1.5">Contact</a>
+                <span id="nav-indicator" style="opacity: 0; width: 0;" aria-hidden="true"></span>
             </nav>
 
             <!-- Compact Mobile Toggle -->
-            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-sand-border text-navy hover:bg-stone transition-colors" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 text-navy hover:bg-stone/80 transition-colors" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"></path>
                 </svg>
             </button>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-drawer" class="lg:hidden hidden bg-surface border-t border-sand-border px-6 py-5 shadow-card">
-            <nav aria-label="Mobile Navigation" class="flex flex-col space-y-3 text-sm font-medium text-ink-secondary">
-                <a href="#home" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">Home</a>
-                <a href="#about" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">About</a>
-                <a href="#experience" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">Experience</a>
-                <a href="#projects" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">Projects</a>
-                <a href="#academics" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">Academics</a>
-                <a href="#blog" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">Blog</a>
-                <a href="#skills" onclick="toggleMobileMenu(true)" class="py-1.5 border-b border-sand-border/50 hover:text-navy transition-colors">Skills</a>
-                <a href="#contact" onclick="toggleMobileMenu(true)" class="py-1.5 hover:text-navy transition-colors">Contact</a>
-                <div class="pt-3 flex gap-3">
-                    <a href="resume.html" class="flex-1 text-center py-2.5 px-4 rounded-md bg-navy text-white text-xs font-medium tracking-wide hover:bg-navy-deep transition-colors">
+        <div id="mobile-drawer" class="lg:hidden hidden bg-canvas/98 backdrop-blur-lg border-t border-sand-border px-6 py-6 shadow-card">
+            <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1 text-sm font-medium text-ink-secondary">
+                <a href="#home" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">Home</a>
+                <a href="#about" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">About</a>
+                <a href="#experience" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">Experience</a>
+                <a href="#projects" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">Projects</a>
+                <a href="#academics" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">Academics</a>
+                <a href="#blog" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">Blog</a>
+                <a href="#skills" onclick="toggleMobileMenu(true)" class="py-2.5 border-b border-sand-border/60 hover:text-navy transition-colors">Skills</a>
+                <a href="#contact" onclick="toggleMobileMenu(true)" class="py-2.5 hover:text-navy transition-colors">Contact</a>
+                <div class="pt-5 flex gap-3">
+                    <a href="resume.html" class="btn-primary flex-1 text-center py-2.5 px-4 bg-navy text-white text-xs font-medium tracking-wide">
                         Download Resume
                     </a>
-                    <a href="zero-week.html" class="flex-1 text-center py-2.5 px-4 rounded-md border border-sand-border text-navy text-xs font-medium tracking-wide hover:bg-stone transition-colors">
+                    <a href="zero-week.html" class="btn-secondary flex-1 text-center py-2.5 px-4 border border-navy/25 text-navy text-xs font-medium tracking-wide">
                         Zero Week
                     </a>
                 </div>
@@ -213,86 +479,92 @@
         <!-- ========================================================================= -->
         <!-- 1. HERO SECTION                                                           -->
         <!-- ========================================================================= -->
-        <section id="home" class="relative bg-canvas border-b border-sand-border">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 lg:py-24">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <section id="home" class="relative bg-canvas border-b border-sand-border overflow-hidden">
+            <!-- Subtle Ambient Background Motion & Architectural Grid -->
+            <div class="ambient-wash ambient-wash-hero-a" aria-hidden="true"></div>
+            <div class="ambient-wash ambient-wash-hero-b" aria-hidden="true"></div>
+            <div class="hero-grid-aura absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28 lg:min-h-[calc(100svh-74px)] flex items-center">
+                <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
 
                     <!-- Left Column: Identity & Positioning -->
-                    <div class="lg:col-span-7 space-y-7 text-left order-2 lg:order-1">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-[1px] bg-sand" aria-hidden="true"></span>
-                            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+                    <div class="lg:col-span-7 space-y-8 text-left order-2 lg:order-1">
+                        <div class="hero-enter hero-enter-delay-1 flex items-center gap-3.5">
+                            <span class="w-10 h-[1px] bg-sand" aria-hidden="true"></span>
+                            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.24em] text-ink-muted">
                                 Portfolio · Tamil Nadu, India
                             </span>
                         </div>
 
-                        <div class="space-y-4">
-                            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-[-0.02em] text-navy leading-[1.06]">
+                        <div class="space-y-5">
+                            <h1 class="hero-enter hero-enter-delay-2 font-serif text-[2.75rem] sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.03em] text-navy leading-[1.02]">
                                 NANDHINI<br class="hidden sm:inline"> SIVAKUMAR
                             </h1>
-                            <p class="text-sm sm:text-base font-medium text-ink tracking-[0.01em] leading-relaxed">
-                                Innovation Engineer Trainee <span class="text-sand mx-1.5">|</span> B.Com Professional Accounting <span class="text-sand mx-1.5">|</span> Blogger <span class="text-sand mx-1.5">|</span> Research Enthusiast
+                            <p class="hero-enter hero-enter-delay-3 text-[13.5px] sm:text-[15px] font-medium text-ink/90 tracking-[0.02em] leading-relaxed">
+                                Innovation Engineer Trainee <span class="text-sand mx-2">|</span> B.Com Professional Accounting <span class="text-sand mx-2">|</span> Blogger <span class="text-sand mx-2">|</span> Research Enthusiast
                             </p>
                         </div>
 
-                        <p class="text-base sm:text-lg text-ink-secondary font-light leading-[1.7] max-w-xl">
+                        <p class="hero-enter hero-enter-delay-3 text-base sm:text-[18px] text-ink-secondary font-light leading-[1.78] max-w-xl">
                             "A curious and multidisciplinary individual combining financial knowledge, innovation, research and creativity to transform ideas into meaningful solutions."
                         </p>
 
                         <!-- Primary Call to Actions -->
-                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                            <a href="#experience" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-navy text-white text-sm font-medium tracking-wide hover:bg-navy-deep transition-all duration-200 shadow-subtle">
+                        <div class="hero-enter hero-enter-delay-4 flex flex-wrap items-center gap-4 pt-1">
+                            <a href="#experience" class="btn-primary inline-flex items-center gap-3 px-8 py-4 bg-navy text-white text-[13px] font-medium tracking-[0.04em] uppercase">
                                 <span>Explore My Work</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path>
                                 </svg>
                             </a>
-                            <a href="resume.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-surface border border-navy/25 text-navy text-sm font-medium tracking-wide hover:border-navy hover:bg-stone/60 transition-all duration-200">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                            <a href="resume.html" class="btn-secondary inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-navy/30 text-navy text-[13px] font-medium tracking-[0.04em] uppercase">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path>
                                 </svg>
                                 <span>Download Resume</span>
                             </a>
                         </div>
 
-                        <!-- Subtle Key Highlights Row -->
-                        <div class="pt-7 mt-4 border-t border-sand-border grid grid-cols-3 gap-6 max-w-lg">
+                        <!-- Refined Key Highlights Row -->
+                        <div class="hero-enter hero-enter-delay-5 pt-8 mt-6 border-t border-sand-border grid grid-cols-3 gap-6 sm:gap-10 max-w-lg">
                             <div>
-                                <div class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-none">21</div>
-                                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mt-1.5">ProtoSem Weeks</div>
+                                <div class="font-serif tabular-nums text-3xl sm:text-[34px] font-semibold text-navy leading-none">21</div>
+                                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mt-2">ProtoSem Weeks</div>
                             </div>
                             <div>
-                                <div class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-none">8.5</div>
-                                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mt-1.5">B.Com (PA) CGPA</div>
+                                <div class="font-serif tabular-nums text-3xl sm:text-[34px] font-semibold text-navy leading-none">8.5</div>
+                                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mt-2">B.Com (PA) CGPA</div>
                             </div>
                             <div>
-                                <div class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-none">100<span class="text-lg text-ink-muted font-normal">/100</span></div>
-                                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mt-1.5">Class XI Commerce</div>
+                                <div class="font-serif tabular-nums text-3xl sm:text-[34px] font-semibold text-navy leading-none">100<span class="text-lg text-ink-muted font-normal">/100</span></div>
+                                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mt-2">Class XI Commerce</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right Column: Single Clean Profile Portrait (No side photos) -->
-                    <div class="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
-                        <div class="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px]">
-                            <!-- Subtle architectural offset frame -->
-                            <div class="absolute inset-0 translate-x-3.5 translate-y-3.5 border border-sand-muted rounded-sm pointer-events-none hidden sm:block" aria-hidden="true"></div>
+                    <div class="hero-portrait-enter lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+                        <div class="relative w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[420px]">
+                            <!-- Subtle architectural offset frame with counter-parallax -->
+                            <div data-parallax="-0.06" class="absolute top-4 left-4 -right-4 -bottom-4 border border-sand-muted/80 pointer-events-none hidden sm:block will-change-transform" aria-hidden="true"></div>
 
-                            <figure class="relative bg-surface p-2.5 sm:p-3 border border-sand-border rounded-sm shadow-card group">
-                                <div class="relative aspect-square w-full overflow-hidden bg-stone">
-                                    <img id="profile-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Nandhini Sivakumar — Portrait" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]">
+                            <figure data-parallax="0.04" class="relative group will-change-transform">
+                                <div class="relative aspect-square w-full overflow-hidden bg-stone shadow-card">
+                                    <img id="profile-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Nandhini Sivakumar — Portrait" class="w-full h-full object-cover object-center transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/15 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
 
                                     <!-- Subtle Edit Photo Control (Preserves upload/URL modal functionality) -->
-                                    <button onclick="openProfilePicModal()" class="absolute bottom-3 right-3 px-3 py-1.5 rounded bg-navy/85 hover:bg-navy text-white text-[11px] font-mono tracking-wide backdrop-blur-sm border border-white/15 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity flex items-center gap-1.5 cursor-pointer" title="Change Profile Picture" aria-label="Change Profile Picture">
+                                    <button onclick="openProfilePicModal()" class="absolute bottom-3.5 right-3.5 px-3 py-1.5 bg-navy/85 hover:bg-navy text-white text-[10.5px] font-mono tracking-wider uppercase backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-300 flex items-center gap-1.5 cursor-pointer" title="Change Profile Picture" aria-label="Change Profile Picture">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
                                         </svg>
                                         <span>Edit Photo</span>
                                     </button>
                                 </div>
-                                <figcaption class="flex items-center justify-between pt-3 px-1">
-                                    <span class="font-serif text-sm font-medium text-navy">Nandhini Sivakumar</span>
-                                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">PRICE ProtoSem · 2026</span>
+                                <figcaption class="flex items-center justify-between pt-4 border-b border-sand-border/80 pb-3">
+                                    <span class="font-serif text-[15px] font-medium text-navy tracking-[0.005em]">Nandhini Sivakumar</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">PRICE ProtoSem · 2026</span>
                                 </figcaption>
                             </figure>
                         </div>
@@ -306,42 +578,42 @@
         <!-- 2. ABOUT ME (CLEAN EDITORIAL LAYOUT)                                      -->
         <!-- ========================================================================= -->
         <section id="about" class="bg-surface border-b border-sand-border reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-16">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-20">
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
 
                     <!-- Left Column: Section Heading + Clean Editorial Photo + Quote -->
-                    <div class="lg:col-span-4 space-y-7">
-                        <div class="space-y-3">
-                            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">01 — About</span>
-                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-[1.15]">
+                    <div class="lg:col-span-4 space-y-8">
+                        <div class="space-y-3.5">
+                            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">01 — About</span>
+                            <h2 class="font-serif text-3xl sm:text-[42px] font-semibold text-navy leading-[1.1] tracking-[-0.02em]">
                                 Discipline Meets Curiosity
                             </h2>
                         </div>
 
-                        <div class="w-full max-w-[300px]">
-                            <div class="aspect-square overflow-hidden bg-stone border border-sand-border rounded-sm">
-                                <img id="about-profile-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Nandhini Sivakumar — Editorial Study" loading="lazy" class="w-full h-full object-cover object-center">
+                        <div class="w-full max-w-[300px]" data-parallax="0.03">
+                            <div class="aspect-square overflow-hidden bg-stone group">
+                                <img id="about-profile-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Nandhini Sivakumar — Editorial Study" loading="lazy" class="w-full h-full object-cover object-center transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]">
                             </div>
                         </div>
 
-                        <blockquote class="border-l-2 border-sand pl-4 py-0.5 space-y-1.5">
-                            <p class="font-serif italic text-base text-navy leading-relaxed">
+                        <blockquote class="border-l border-sand pl-5 py-1 space-y-2">
+                            <p class="font-serif italic text-[17px] text-navy leading-relaxed">
                                 "Whatever you do, throw yourself into it."
                             </p>
-                            <footer class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                            <footer class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
                                 — Indra Nooyi
                             </footer>
                         </blockquote>
                     </div>
 
                     <!-- Right Column: Editorial Narrative -->
-                    <div class="lg:col-span-8 space-y-6 lg:pt-9">
-                        <p class="font-serif text-xl sm:text-2xl text-navy leading-[1.45] font-normal">
+                    <div class="lg:col-span-8 space-y-7 lg:pt-11">
+                        <p class="font-serif text-2xl sm:text-[28px] text-navy leading-[1.42] font-normal tracking-[-0.01em]">
                             I am a commerce scholar and innovation trainee building at the intersection of accounting rigor, applied technology, and thoughtful storytelling.
                         </p>
 
-                        <div class="space-y-4 text-ink-secondary text-[15px] sm:text-base leading-[1.8] font-normal">
+                        <div class="space-y-5 text-ink-secondary text-[15.5px] sm:text-[16.5px] leading-[1.85] font-light max-w-2xl">
                             <p>
                                 Currently pursuing a <strong class="font-semibold text-ink">Bachelor of Commerce (Professional Accounting)</strong> at <em>Bharathiyar University</em> (Kumaraguru College) with an <strong class="font-semibold text-ink">8.5 CGPA</strong>, I pair structured financial education with hands-on systems building through the <strong class="font-semibold text-ink">PRICE ProtoSem Innovation Programme</strong> — a 21-week industry-integrated fellowship bridging business thinking with IoT, AI analytics, and phygital retail prototyping.
                             </p>
@@ -354,17 +626,17 @@
                         </div>
 
                         <!-- Quiet Metadata Facts -->
-                        <div class="pt-6 border-t border-sand-border grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+                        <div class="pt-8 border-t border-sand-border grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm max-w-2xl">
                             <div>
-                                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1">Academic Track</div>
+                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted mb-1.5">Academic Track</div>
                                 <div class="font-medium text-navy">B.Com (PA) · CGPA 8.5</div>
                             </div>
                             <div>
-                                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1">Fellowship</div>
+                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted mb-1.5">Fellowship</div>
                                 <div class="font-medium text-navy">PRICE ProtoSem (21 Weeks)</div>
                             </div>
                             <div>
-                                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1">Focus Areas</div>
+                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted mb-1.5">Focus Areas</div>
                                 <div class="font-medium text-navy">Finance, AI, Research & Writing</div>
                             </div>
                         </div>
@@ -373,32 +645,32 @@
                 </div>
 
                 <!-- Clean Hairline 4-Pillar Editorial Strip -->
-                <div class="pt-12 border-t border-sand-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-                    <div class="space-y-2.5">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">01</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">Blogging & Writing</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                    <div class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">01</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Blogging & Writing</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Long-form essays, field notes, and reflections capturing student life, innovation lessons, and honest human perspective.
                         </p>
                     </div>
-                    <div class="space-y-2.5">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">02</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">Innovation & ProtoSem</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                    <div class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">02</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Innovation & ProtoSem</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Phygital retail systems, IoT hardware prototyping, and AI-enabled business models built across structured sprints.
                         </p>
                     </div>
-                    <div class="space-y-2.5">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">03</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">Research & Analytics</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                    <div class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">03</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Research & Analytics</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Empirical analysis of MSME performance, Udyam Portal statistics, and unit economics supporting decision-making.
                         </p>
                     </div>
-                    <div class="space-y-2.5">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">04</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">Photography & Baking</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                    <div class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">04</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Photography & Baking</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Analog 35mm composition and tested artisanal baking recipes pursued as creative disciplines of craft and patience.
                         </p>
                     </div>
@@ -411,109 +683,128 @@
         <!-- 3. PRICE PROTOSEM JOURNEY (21-WEEK INNOVATION SHOWCASE)                   -->
         <!-- ========================================================================= -->
         <section id="experience" class="bg-canvas border-b border-sand-border reveal-item">
-            <div id="protosem" class="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-12">
+            <div id="protosem" class="scroll-mt-24 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-14">
 
                 <!-- Header Row -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-sand-border pb-8">
-                    <div class="space-y-3 max-w-2xl">
-                        <div class="flex items-center gap-3">
-                            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand">02 — Experience</span>
-                            <span class="text-sand-border">·</span>
-                            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-navy">Zero Week + 4 Phases · 21 Weeks</span>
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-sand-border pb-10">
+                    <div class="space-y-4 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand">02 — Experience</span>
+                            <span class="text-sand-muted" aria-hidden="true">·</span>
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-navy">Zero Week + 4 Phases · 21 Weeks</span>
                         </div>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-[1.1]">
+                        <h2 class="font-serif text-4xl sm:text-[52px] font-semibold text-navy leading-[1.06] tracking-[-0.02em]">
                             PRICE ProtoSem Journey
                         </h2>
-                        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.8] font-light">
                             Innovation Engineer Trainee in a 21-week industry-integrated immersion spanning Zero Week calibration, AI and business analytics, IoT and rapid prototyping, phygital retail, and venture building.
                         </p>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <a href="zero-week.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-navy text-white text-xs font-medium tracking-wide hover:bg-navy-deep transition-colors">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="zero-week.html" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 bg-navy text-white text-xs font-medium tracking-[0.04em] uppercase">
                             <span>Read Zero Week</span>
-                            <span aria-hidden="true">→</span>
+                            <span class="btn-arrow" aria-hidden="true">→</span>
                         </a>
-                        <a href="week-06.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface border border-navy/25 text-navy text-xs font-medium tracking-wide hover:border-navy hover:bg-stone/60 transition-colors">
+                        <a href="week-06.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 border border-navy/25 text-navy text-xs font-medium tracking-[0.04em] uppercase">
                             <span>Read Week 06</span>
                             <span aria-hidden="true">→</span>
                         </a>
-                        <a href="download.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-sand-border text-ink-secondary text-xs font-medium tracking-wide hover:border-navy/40 hover:text-navy transition-colors">
+                        <a href="download.pdf" target="_blank" rel="noopener noreferrer" class="link-underline text-xs font-medium text-ink-secondary hover:text-navy tracking-[0.04em] uppercase py-2 px-1">
                             <span>Curriculum PDF</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Structured 5-Phase Timeline Overview (Interactive) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-sand-border border border-sand-border rounded-sm overflow-hidden">
-                    <button type="button" onclick="filterPhase(0)" class="text-left bg-surface p-5 hover:bg-sand-tint/50 transition-colors group">
-                        <div class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-sand mb-1.5">Week 00</div>
-                        <div class="font-serif text-base font-semibold text-navy group-hover:text-navy-light">Zero Week</div>
-                        <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Foundation, mindset calibration, collaboration & AI prompting.</p>
+                <!-- Open Architectural 5-Phase Timeline Rail (Interactive) -->
+                <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+                    <button type="button" onclick="filterPhase(0)" class="editorial-pillar text-left pb-2 transition-transform duration-300 hover:-translate-y-0.5 group">
+                        <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sand group-hover:bg-navy transition-colors" aria-hidden="true"></span>
+                            <span>Week 00</span>
+                        </div>
+                        <div class="font-serif text-[19px] font-semibold text-navy group-hover:text-navy-light transition-colors">Zero Week</div>
+                        <p class="text-xs text-ink-muted mt-2 leading-[1.7] font-light">Foundation, mindset calibration, collaboration & AI prompting.</p>
                     </button>
-                    <button type="button" onclick="filterPhase(1)" class="text-left bg-surface p-5 hover:bg-sand-tint/50 transition-colors group">
-                        <div class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-sand mb-1.5">Weeks 01–05</div>
-                        <div class="font-serif text-base font-semibold text-navy group-hover:text-navy-light">Phase 01 · Discovery</div>
-                        <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Empathy research, problem definition & low-fidelity prototypes.</p>
+                    <button type="button" onclick="filterPhase(1)" class="editorial-pillar text-left pb-2 transition-transform duration-300 hover:-translate-y-0.5 group">
+                        <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sand group-hover:bg-navy transition-colors" aria-hidden="true"></span>
+                            <span>Weeks 01–05</span>
+                        </div>
+                        <div class="font-serif text-[19px] font-semibold text-navy group-hover:text-navy-light transition-colors">Phase 01 · Discovery</div>
+                        <p class="text-xs text-ink-muted mt-2 leading-[1.7] font-light">Empathy research, problem definition & low-fidelity prototypes.</p>
                     </button>
-                    <button type="button" onclick="filterPhase(2)" class="text-left bg-surface p-5 hover:bg-sand-tint/50 transition-colors group">
-                        <div class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-sand mb-1.5">Weeks 06–10</div>
-                        <div class="font-serif text-base font-semibold text-navy group-hover:text-navy-light">Phase 02 · Engineering</div>
-                        <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Laser cutting, 3D printing, AI analytics, IoT sensors & firmware.</p>
+                    <button type="button" onclick="filterPhase(2)" class="editorial-pillar text-left pb-2 transition-transform duration-300 hover:-translate-y-0.5 group">
+                        <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sand group-hover:bg-navy transition-colors" aria-hidden="true"></span>
+                            <span>Weeks 06–10</span>
+                        </div>
+                        <div class="font-serif text-[19px] font-semibold text-navy group-hover:text-navy-light transition-colors">Phase 02 · Engineering</div>
+                        <p class="text-xs text-ink-muted mt-2 leading-[1.7] font-light">Laser cutting, 3D printing, AI analytics, IoT sensors & firmware.</p>
                     </button>
-                    <button type="button" onclick="filterPhase(3)" class="text-left bg-surface p-5 hover:bg-sand-tint/50 transition-colors group">
-                        <div class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-sand mb-1.5">Weeks 11–15</div>
-                        <div class="font-serif text-base font-semibold text-navy group-hover:text-navy-light">Phase 03 · Phygital</div>
-                        <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Connected retail housing, UX refinement & cloud telemetry.</p>
+                    <button type="button" onclick="filterPhase(3)" class="editorial-pillar text-left pb-2 transition-transform duration-300 hover:-translate-y-0.5 group">
+                        <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sand group-hover:bg-navy transition-colors" aria-hidden="true"></span>
+                            <span>Weeks 11–15</span>
+                        </div>
+                        <div class="font-serif text-[19px] font-semibold text-navy group-hover:text-navy-light transition-colors">Phase 03 · Phygital</div>
+                        <p class="text-xs text-ink-muted mt-2 leading-[1.7] font-light">Connected retail housing, UX refinement & cloud telemetry.</p>
                     </button>
-                    <button type="button" onclick="filterPhase(4)" class="text-left bg-surface p-5 hover:bg-sand-tint/50 transition-colors group sm:col-span-2 lg:col-span-1">
-                        <div class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-sand mb-1.5">Weeks 16–20</div>
-                        <div class="font-serif text-base font-semibold text-navy group-hover:text-navy-light">Phase 04 · Venture</div>
-                        <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Field pilot, unit economics, investor pitch & Demo Day launch.</p>
+                    <button type="button" onclick="filterPhase(4)" class="editorial-pillar text-left pb-2 transition-transform duration-300 hover:-translate-y-0.5 group sm:col-span-2 lg:col-span-1">
+                        <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sand group-hover:bg-navy transition-colors" aria-hidden="true"></span>
+                            <span>Weeks 16–20</span>
+                        </div>
+                        <div class="font-serif text-[19px] font-semibold text-navy group-hover:text-navy-light transition-colors">Phase 04 · Venture</div>
+                        <p class="text-xs text-ink-muted mt-2 leading-[1.7] font-light">Field pilot, unit economics, investor pitch & Demo Day launch.</p>
                     </button>
                 </div>
 
-                <!-- Executive Programme Summary + Key Disciplines -->
-                <div class="bg-surface border border-sand-border rounded-sm p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <p class="text-sm sm:text-[15px] text-ink-secondary leading-[1.75] max-w-2xl">
+                <!-- Open Executive Programme Summary + Key Disciplines -->
+                <div class="border-l-2 border-sand pl-6 sm:pl-8 py-1 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.85] max-w-2xl font-light">
                         Selected for a rigorous <strong class="font-semibold text-ink">21-week industry-integrated innovation programme</strong> bridging classroom commerce foundations with applied phygital retail systems, AI-driven analytics, connected IoT devices, and venture building from problem discovery to live deployment.
                     </p>
-                    <div class="flex flex-wrap gap-2 lg:justify-end lg:max-w-md">
-                        <span class="px-3 py-1 rounded-sm bg-sand-tint text-navy text-[11px] font-medium">Innovation Sprints</span>
-                        <span class="px-3 py-1 rounded-sm bg-sand-tint text-navy text-[11px] font-medium">AI & Business Analytics</span>
-                        <span class="px-3 py-1 rounded-sm bg-sand-tint text-navy text-[11px] font-medium">IoT & Prototyping</span>
-                        <span class="px-3 py-1 rounded-sm bg-sand-tint text-navy text-[11px] font-medium">Phygital Retail</span>
-                        <span class="px-3 py-1 rounded-sm bg-sand-tint text-navy text-[11px] font-medium">Entrepreneurship & Venture Building</span>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 lg:justify-end lg:max-w-md font-mono text-[10.5px] uppercase tracking-[0.1em] text-navy/85">
+                        <span>Innovation Sprints</span>
+                        <span class="text-sand" aria-hidden="true">·</span>
+                        <span>AI & Business Analytics</span>
+                        <span class="text-sand" aria-hidden="true">·</span>
+                        <span>IoT & Prototyping</span>
+                        <span class="text-sand" aria-hidden="true">·</span>
+                        <span>Phygital Retail</span>
+                        <span class="text-sand" aria-hidden="true">·</span>
+                        <span>Entrepreneurship & Venture Building</span>
                     </div>
                 </div>
 
-                <!-- Phase Filter Tabs -->
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter ProtoSem phases">
-                        <button onclick="filterPhase('all')" id="phase-tab-all" class="phase-tab active px-4 py-2 rounded-sm text-xs font-medium bg-navy text-white border border-navy transition-colors">
+                <!-- Clean Underline Phase Filter Tabs -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand-border pb-3">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2" role="tablist" aria-label="Filter ProtoSem phases">
+                        <button onclick="filterPhase('all')" id="phase-tab-all" class="phase-tab filter-tab-clean active text-[12.5px] font-medium text-ink-secondary">
                             All 21 Weeks
                         </button>
-                        <button onclick="filterPhase(0)" id="phase-tab-0" class="phase-tab px-4 py-2 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">
+                        <button onclick="filterPhase(0)" id="phase-tab-0" class="phase-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">
                             Zero Week
                         </button>
-                        <button onclick="filterPhase(1)" id="phase-tab-1" class="phase-tab px-4 py-2 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">
+                        <button onclick="filterPhase(1)" id="phase-tab-1" class="phase-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">
                             Phase 01 (W 01–05)
                         </button>
-                        <button onclick="filterPhase(2)" id="phase-tab-2" class="phase-tab px-4 py-2 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">
+                        <button onclick="filterPhase(2)" id="phase-tab-2" class="phase-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">
                             Phase 02 (W 06–10)
                         </button>
-                        <button onclick="filterPhase(3)" id="phase-tab-3" class="phase-tab px-4 py-2 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">
+                        <button onclick="filterPhase(3)" id="phase-tab-3" class="phase-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">
                             Phase 03 (W 11–15)
                         </button>
-                        <button onclick="filterPhase(4)" id="phase-tab-4" class="phase-tab px-4 py-2 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">
+                        <button onclick="filterPhase(4)" id="phase-tab-4" class="phase-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">
                             Phase 04 (W 16–20)
                         </button>
                     </div>
-                    <span class="font-mono text-[11px] text-ink-muted">Select any sprint for details</span>
+                    <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-muted">Select any sprint for details</span>
                 </div>
 
                 <!-- Dynamic 21-Week Sprint Grid -->
-                <div id="weeks-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
+                <div id="weeks-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-5 gap-y-6">
                     <!-- Rendered dynamically via renderWeeks() -->
                 </div>
 
@@ -524,117 +815,122 @@
         <!-- 4. RESEARCH & PROJECTS                                                    -->
         <!-- ========================================================================= -->
         <section id="projects" class="bg-surface border-b border-sand-border reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-12">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-16">
 
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-7">
-                    <div class="space-y-3 max-w-2xl">
-                        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">03 — Research & Projects</span>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-[1.1]">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand-border pb-8">
+                    <div class="space-y-3.5 max-w-2xl">
+                        <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">03 — Research & Projects</span>
+                        <h2 class="font-serif text-4xl sm:text-[52px] font-semibold text-navy leading-[1.06] tracking-[-0.02em]">
                             Applied Research Portfolio
                         </h2>
-                        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.8] font-light">
                             Quantitative inquiry and strategic analysis exploring small-enterprise growth, digital platforms, and AI-enabled business models.
                         </p>
                     </div>
-                    <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                    <span class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
                         4-Month Research Study
                     </span>
                 </div>
 
-                <!-- Flagship Research Feature Card -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 border border-sand-border rounded-sm overflow-hidden bg-canvas">
-                    <div class="lg:col-span-7 p-8 sm:p-10 space-y-5">
-                        <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em]">
-                            <span class="px-2.5 py-1 bg-navy text-white rounded-sm">Flagship Study</span>
+                <!-- Flagship Research Feature Spread -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-canvas shadow-subtle">
+                    <div class="lg:col-span-7 p-9 sm:p-12 lg:p-14 space-y-6">
+                        <div class="flex flex-wrap items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.16em]">
+                            <span class="text-navy font-semibold">Flagship Study</span>
+                            <span class="text-sand" aria-hidden="true">·</span>
                             <span class="text-ink-muted">MSME Financial Metrics · 4 Months</span>
                         </div>
-                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-snug">
+                        <h3 class="font-serif text-2xl sm:text-[34px] font-semibold text-navy leading-[1.2] tracking-[-0.015em]">
                             MSME Research & Udyam Portal Analysis on AI-Driven Business Models
                         </h3>
-                        <p class="text-sm sm:text-[15px] text-ink-secondary leading-[1.8]">
+                        <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.85] font-light">
                             Conducted a comprehensive 4-month research study analyzing <strong class="font-semibold text-ink">MSME financial metrics and Udyam Portal statistics</strong> to evaluate AI-driven business models and digital platform entrepreneurship. Synthesized structured public datasets into growth models, comparative visuals, and executive summaries that translate raw records into actionable business insights.
                         </p>
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="px-3 py-1 rounded-sm bg-surface border border-sand-border text-xs font-medium text-ink">MSME Research</span>
-                            <span class="px-3 py-1 rounded-sm bg-surface border border-sand-border text-xs font-medium text-ink">Udyam Portal Analysis</span>
-                            <span class="px-3 py-1 rounded-sm bg-surface border border-sand-border text-xs font-medium text-ink">AI-Driven Business Models</span>
-                            <span class="px-3 py-1 rounded-sm bg-surface border border-sand-border text-xs font-medium text-ink">Data Analytics</span>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2 pt-3 font-mono text-[10.5px] uppercase tracking-[0.1em] text-navy/80">
+                            <span>MSME Research</span>
+                            <span class="text-sand" aria-hidden="true">·</span>
+                            <span>Udyam Portal Analysis</span>
+                            <span class="text-sand" aria-hidden="true">·</span>
+                            <span>AI-Driven Business Models</span>
+                            <span class="text-sand" aria-hidden="true">·</span>
+                            <span>Data Analytics</span>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 bg-navy text-white p-8 sm:p-10 flex flex-col justify-between gap-8">
-                        <div class="space-y-4">
-                            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand">Core Deliverables & Scope</div>
-                            <ul class="space-y-3 text-sm text-white/85 leading-relaxed">
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-sand mt-0.5">01</span>
+                    <div class="relative lg:col-span-5 bg-navy text-white p-9 sm:p-12 lg:p-14 flex flex-col justify-between gap-10 overflow-hidden">
+                        <div class="ambient-wash ambient-wash-navy" aria-hidden="true"></div>
+                        <div class="relative z-10 space-y-5">
+                            <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-sand">Core Deliverables & Scope</div>
+                            <ul class="space-y-4 text-sm text-white/85 leading-[1.7] font-light">
+                                <li class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                    <span class="font-mono text-[11px] text-sand mt-0.5 tabular-nums">01</span>
                                     <span>Structured analysis of Udyam Portal registration and MSME performance datasets.</span>
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-sand mt-0.5">02</span>
+                                <li class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                    <span class="font-mono text-[11px] text-sand mt-0.5 tabular-nums">02</span>
                                     <span>Evaluation of AI-driven operating models for emerging enterprises.</span>
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-sand mt-0.5">03</span>
+                                <li class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                    <span class="font-mono text-[11px] text-sand mt-0.5 tabular-nums">03</span>
                                     <span>Assessment of digital platform entrepreneurship and adoption dynamics.</span>
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-sand mt-0.5">04</span>
+                                <li class="flex items-start gap-4">
+                                    <span class="font-mono text-[11px] text-sand mt-0.5 tabular-nums">04</span>
                                     <span>Strategic visual frameworks and concise executive insight summaries.</span>
                                 </li>
                             </ul>
                         </div>
-                        <div class="pt-5 border-t border-white/15 flex items-center justify-between text-xs font-mono text-white/70">
+                        <div class="relative z-10 pt-5 border-t border-white/15 flex items-center justify-between text-xs font-mono text-white/70">
                             <span>Commerce × Analytics</span>
-                            <a href="#contact" class="text-white hover:text-sand transition-colors">Request Summary →</a>
+                            <a href="#contact" class="link-underline text-white hover:text-sand transition-colors">Request Summary →</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Research & Innovation Themes Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <article class="p-6 border border-sand-border rounded-sm bg-surface hover:border-navy/40 transition-colors space-y-3">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">THEME 01</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">MSME Research</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                <!-- Open Hairline Research & Innovation Themes -->
+                <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-9">
+                    <article class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">THEME 01</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">MSME Research</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Examining small-enterprise resilience, financial structures, and formalization trends across Indian commerce ecosystems.
                         </p>
                     </article>
 
-                    <article class="p-6 border border-sand-border rounded-sm bg-surface hover:border-navy/40 transition-colors space-y-3">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">THEME 02</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">Udyam Portal Analysis</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                    <article class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">THEME 02</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Udyam Portal Analysis</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Interpreting structured Udyam registration statistics to surface sectoral distribution and enterprise growth indicators.
                         </p>
                     </article>
 
-                    <article class="p-6 border border-sand-border rounded-sm bg-surface hover:border-navy/40 transition-colors space-y-3">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">THEME 03</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">AI-Driven Business Models</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                    <article class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">THEME 03</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">AI-Driven Business Models</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Studying how automation, analytics, and intelligent workflows improve unit economics and customer value delivery.
                         </p>
                     </article>
 
-                    <article class="p-6 border border-sand-border rounded-sm bg-surface hover:border-navy/40 transition-colors space-y-3">
-                        <div class="font-mono text-[11px] font-medium text-sand tracking-[0.14em]">THEME 04</div>
-                        <h3 class="font-serif text-lg font-semibold text-navy">Digital Platform Entrepreneurship</h3>
-                        <p class="text-sm text-ink-secondary leading-relaxed">
+                    <article class="editorial-pillar space-y-3">
+                        <div class="font-mono text-[10.5px] font-medium text-sand tracking-[0.18em]">THEME 04</div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Digital Platform Entrepreneurship</h3>
+                        <p class="text-sm text-ink-secondary leading-[1.75] font-light">
                             Exploring marketplace mechanics, connected commerce adoption, and data-backed business insights for founders.
                         </p>
                     </article>
                 </div>
 
                 <!-- Applied Lab Documentation Links -->
-                <div class="pt-6 border-t border-sand-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
-                    <div class="text-ink-secondary">
+                <div class="pt-7 border-t border-sand-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
+                    <div class="text-ink-secondary font-light">
                         <span class="font-medium text-navy">Applied Prototyping Field Logs:</span>
                         <span class="ml-1">Digital fabrication (RDWorks laser cutting &amp; Bambu Studio 3D printing) and Zero Week ideation.</span>
                     </div>
-                    <div class="flex items-center gap-5 shrink-0 font-medium text-xs uppercase tracking-[0.1em]">
-                        <a href="zero-week.html" class="text-navy hover:text-sand transition-colors">Zero Week →</a>
-                        <a href="week-06.html" class="text-navy hover:text-sand transition-colors">Week 06 Lab →</a>
+                    <div class="flex items-center gap-6 shrink-0 font-mono text-[11px] uppercase tracking-[0.12em]">
+                        <a href="zero-week.html" class="link-underline text-navy hover:text-sand transition-colors">Zero Week →</a>
+                        <a href="week-06.html" class="link-underline text-navy hover:text-sand transition-colors">Week 06 Lab →</a>
                     </div>
                 </div>
 
@@ -644,77 +940,77 @@
         <!-- ========================================================================= -->
         <!-- 5. ACADEMIC ACHIEVEMENTS                                                  -->
         <!-- ========================================================================= -->
-        <section id="academics" class="bg-stone/70 border-b border-sand-border reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-12">
+        <section id="academics" class="bg-stone/55 border-b border-sand-border reveal-item">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-16">
 
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-7">
-                    <div class="space-y-3 max-w-2xl">
-                        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">04 — Academics</span>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-[1.1]">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand-border pb-8">
+                    <div class="space-y-3.5 max-w-2xl">
+                        <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">04 — Academics</span>
+                        <h2 class="font-serif text-4xl sm:text-[52px] font-semibold text-navy leading-[1.06] tracking-[-0.02em]">
                             Academic Achievements
                         </h2>
-                        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.8] font-light">
                             Consistent academic excellence rooted in financial accounting discipline and merit recognition.
                         </p>
                     </div>
-                    <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-navy border border-navy/20 px-3.5 py-1.5 rounded-sm bg-surface">
+                    <span class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-navy">
                         B.Com (PA) · CGPA 8.5
                     </span>
                 </div>
 
-                <!-- Achievement Cards Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <!-- Card 1: Degree & CGPA -->
-                    <div class="bg-surface border border-sand-border rounded-sm p-7 flex flex-col justify-between space-y-6 hover:shadow-card transition-shadow">
-                        <div class="space-y-2">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Undergraduate Degree</span>
-                            <div class="font-serif text-4xl font-semibold text-navy">8.5 <span class="text-lg font-normal text-ink-muted">CGPA</span></div>
+                <!-- Open Monumental Achievement Columns (No heavy boxes) -->
+                <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-9">
+                    <!-- Column 1: Degree & CGPA -->
+                    <div class="editorial-pillar flex flex-col justify-between space-y-8">
+                        <div class="space-y-3">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">Undergraduate Degree</span>
+                            <div class="font-serif tabular-nums text-[44px] font-semibold text-navy leading-none">8.5 <span class="text-lg font-normal text-ink-muted">CGPA</span></div>
                         </div>
-                        <div class="space-y-1.5 pt-4 border-t border-sand-border">
+                        <div class="space-y-2 pt-4 border-t border-sand-border/80">
                             <h3 class="font-serif text-lg font-semibold text-navy leading-snug">B.Com Professional Accounting</h3>
-                            <p class="text-xs text-ink-secondary leading-relaxed">
+                            <p class="text-xs sm:text-[13px] text-ink-secondary leading-[1.75] font-light">
                                 Bharathiyar University (Kumaraguru College) — strong foundation in financial reporting, auditing, and taxation.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Card 2: Scholarship -->
-                    <div class="bg-surface border border-sand-border rounded-sm p-7 flex flex-col justify-between space-y-6 hover:shadow-card transition-shadow">
-                        <div class="space-y-2">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Merit Distinction</span>
-                            <div class="font-serif text-2xl font-semibold text-navy leading-tight">Scholarship Recipient</div>
+                    <!-- Column 2: Scholarship -->
+                    <div class="editorial-pillar flex flex-col justify-between space-y-8">
+                        <div class="space-y-3">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">Merit Distinction</span>
+                            <div class="font-serif text-[28px] font-semibold text-navy leading-[1.15]">Scholarship Recipient</div>
                         </div>
-                        <div class="space-y-1.5 pt-4 border-t border-sand-border">
+                        <div class="space-y-2 pt-4 border-t border-sand-border/80">
                             <h3 class="font-serif text-lg font-semibold text-navy leading-snug">Mahatma Gandhi Merit Scholarship</h3>
-                            <p class="text-xs text-ink-secondary leading-relaxed">
+                            <p class="text-xs sm:text-[13px] text-ink-secondary leading-[1.75] font-light">
                                 Awarded in recognition of sustained academic performance and scholarly discipline.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Card 3: Olympiad -->
-                    <div class="bg-surface border border-sand-border rounded-sm p-7 flex flex-col justify-between space-y-6 hover:shadow-card transition-shadow">
-                        <div class="space-y-2">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Competitive Honour</span>
-                            <div class="font-serif text-2xl font-semibold text-navy leading-tight">Gold Medal</div>
+                    <!-- Column 3: Olympiad -->
+                    <div class="editorial-pillar flex flex-col justify-between space-y-8">
+                        <div class="space-y-3">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">Competitive Honour</span>
+                            <div class="font-serif text-[28px] font-semibold text-navy leading-[1.15]">Gold Medal</div>
                         </div>
-                        <div class="space-y-1.5 pt-4 border-t border-sand-border">
+                        <div class="space-y-2 pt-4 border-t border-sand-border/80">
                             <h3 class="font-serif text-lg font-semibold text-navy leading-snug">Gold Medal of Excellence</h3>
-                            <p class="text-xs text-ink-secondary leading-relaxed">
+                            <p class="text-xs sm:text-[13px] text-ink-secondary leading-[1.75] font-light">
                                 Commerce Olympiad — recognized for top-tier conceptual mastery in commerce fundamentals.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Card 4: Perfect Score -->
-                    <div class="bg-surface border border-sand-border rounded-sm p-7 flex flex-col justify-between space-y-6 hover:shadow-card transition-shadow">
-                        <div class="space-y-2">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Academic Milestone</span>
-                            <div class="font-serif text-4xl font-semibold text-navy">100<span class="text-lg font-normal text-ink-muted">/100</span></div>
+                    <!-- Column 4: Perfect Score -->
+                    <div class="editorial-pillar flex flex-col justify-between space-y-8">
+                        <div class="space-y-3">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">Academic Milestone</span>
+                            <div class="font-serif tabular-nums text-[44px] font-semibold text-navy leading-none">100<span class="text-lg font-normal text-ink-muted">/100</span></div>
                         </div>
-                        <div class="space-y-1.5 pt-4 border-t border-sand-border">
+                        <div class="space-y-2 pt-4 border-t border-sand-border/80">
                             <h3 class="font-serif text-lg font-semibold text-navy leading-snug">Class XI Commerce</h3>
-                            <p class="text-xs text-ink-secondary leading-relaxed">
+                            <p class="text-xs sm:text-[13px] text-ink-secondary leading-[1.75] font-light">
                                 Perfect score in Class XI Commerce examinations, reflecting precision and early mastery of the discipline.
                             </p>
                         </div>
@@ -722,12 +1018,15 @@
                 </div>
 
                 <!-- Relevant Coursework Bar -->
-                <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
-                    <span class="font-mono uppercase tracking-[0.14em] text-ink-muted mr-2">Core Focus:</span>
-                    <span class="px-3 py-1.5 bg-surface border border-sand-border rounded-sm text-navy font-medium">Financial Accounting</span>
-                    <span class="px-3 py-1.5 bg-surface border border-sand-border rounded-sm text-navy font-medium">Auditing Basics</span>
-                    <span class="px-3 py-1.5 bg-surface border border-sand-border rounded-sm text-navy font-medium">Direct Tax</span>
-                    <span class="px-3 py-1.5 bg-surface border border-sand-border rounded-sm text-navy font-medium">Merit Scholar</span>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-7 border-t border-sand-border text-xs">
+                    <span class="font-mono uppercase tracking-[0.18em] text-ink-muted">Core Focus:</span>
+                    <span class="text-navy font-medium">Financial Accounting</span>
+                    <span class="text-sand" aria-hidden="true">·</span>
+                    <span class="text-navy font-medium">Auditing Basics</span>
+                    <span class="text-sand" aria-hidden="true">·</span>
+                    <span class="text-navy font-medium">Direct Tax</span>
+                    <span class="text-sand" aria-hidden="true">·</span>
+                    <span class="text-navy font-medium">Merit Scholar</span>
                 </div>
 
             </div>
@@ -737,76 +1036,76 @@
         <!-- 6. BLOGGING & WRITING                                                     -->
         <!-- ========================================================================= -->
         <section id="blog" class="bg-canvas border-b border-sand-border reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-12">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-14">
 
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-7">
-                    <div class="space-y-3 max-w-2xl">
-                        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">05 — Journal</span>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-[1.1]">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand-border pb-8">
+                    <div class="space-y-3.5 max-w-2xl">
+                        <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">05 — Journal</span>
+                        <h2 class="font-serif text-4xl sm:text-[52px] font-semibold text-navy leading-[1.06] tracking-[-0.02em]">
                             Blogging &amp; Long-Form Writing
                         </h2>
-                        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.8] font-light">
                             Reflective essays, ProtoSem field notes, book annotations, and observations on slow living and craft.
                         </p>
                     </div>
-                    <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                    <span class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
                         7 Published Entries
                     </span>
                 </div>
 
-                <!-- Featured Story Spotlights -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <a href="zero-week.html" class="group bg-surface border border-sand-border hover:border-navy/40 rounded-sm p-7 transition-all flex flex-col justify-between gap-5 shadow-subtle">
-                        <div class="space-y-2.5">
-                            <div class="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand">
+                <!-- Featured Story Spotlights (Open Editorial Rules) -->
+                <div data-stagger class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+                    <a href="zero-week.html" class="editorial-pillar group flex flex-col justify-between gap-6 pb-6 border-b border-sand-border transition-transform duration-300 hover:-translate-y-0.5">
+                        <div class="space-y-3">
+                            <div class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-sand">
                                 Featured · Zero Week Inaugural Essay
                             </div>
-                            <h3 class="font-serif text-2xl font-semibold text-navy group-hover:text-navy-light transition-colors leading-snug">
+                            <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-navy group-hover:text-navy-light transition-colors leading-[1.2] tracking-[-0.01em]">
                                 Zero Week — Where the Prototype Began
                             </h3>
-                            <p class="text-sm text-ink-secondary leading-relaxed">
+                            <p class="text-sm sm:text-[15px] text-ink-secondary leading-[1.75] font-light">
                                 Five days. New faces. Unfamiliar challenges. A mindset quietly taking shape. The foundational story from PRICE ProtoSem.
                             </p>
                         </div>
-                        <div class="pt-4 border-t border-sand-border flex items-center justify-between text-xs font-mono text-ink-muted">
+                        <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
                             <span>PRICE ProtoSem · 5-Day Immersion</span>
-                            <span class="text-navy font-medium group-hover:translate-x-1 transition-transform">Read Essay →</span>
+                            <span class="text-navy font-medium inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">Read Essay →</span>
                         </div>
                     </a>
 
-                    <a href="week-06.html" class="group bg-surface border border-sand-border hover:border-navy/40 rounded-sm p-7 transition-all flex flex-col justify-between gap-5 shadow-subtle">
-                        <div class="space-y-2.5">
-                            <div class="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-sand">
+                    <a href="week-06.html" class="editorial-pillar group flex flex-col justify-between gap-6 pb-6 border-b border-sand-border transition-transform duration-300 hover:-translate-y-0.5">
+                        <div class="space-y-3">
+                            <div class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-sand">
                                 Featured · Digital Fabrication
                             </div>
-                            <h3 class="font-serif text-2xl font-semibold text-navy group-hover:text-navy-light transition-colors leading-snug">
+                            <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-navy group-hover:text-navy-light transition-colors leading-[1.2] tracking-[-0.01em]">
                                 Week 6 — Laser Cutting &amp; 3D Printing
                             </h3>
-                            <p class="text-sm text-ink-secondary leading-relaxed">
+                            <p class="text-sm sm:text-[15px] text-ink-secondary leading-[1.75] font-light">
                                 Step-by-step practical experience with RDWorks laser cutting and Bambu Studio 3D printing workflows — digital design to physical models.
                             </p>
                         </div>
-                        <div class="pt-4 border-t border-sand-border flex items-center justify-between text-xs font-mono text-ink-muted">
+                        <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
                             <span>RDWorks &amp; Bambu Studio</span>
-                            <span class="text-navy font-medium group-hover:translate-x-1 transition-transform">Read Week 6 Blog →</span>
+                            <span class="text-navy font-medium inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">Read Week 6 Blog →</span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Category Filter Tabs -->
-                <div class="flex flex-wrap items-center gap-2 border-b border-sand-border pb-5" role="tablist" aria-label="Filter articles by category">
-                    <button onclick="filterBlog('all', this)" class="blog-tab active px-3.5 py-1.5 rounded-sm text-xs font-medium bg-navy text-white border border-navy transition-colors">All Stories</button>
-                    <button onclick="filterBlog('Digital Fabrication', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">Digital Fabrication</button>
-                    <button onclick="filterBlog('College Life', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">College Life</button>
-                    <button onclick="filterBlog('Creativity', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">Creativity</button>
-                    <button onclick="filterBlog('Personal Growth', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">Personal Growth</button>
-                    <button onclick="filterBlog('Books & Literature', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">Books &amp; Literature</button>
-                    <button onclick="filterBlog('Travel Diaries', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">Travel Diaries</button>
-                    <button onclick="filterBlog('Recipes & Food', this)" class="blog-tab px-3.5 py-1.5 rounded-sm text-xs font-medium bg-surface text-ink-secondary border border-sand-border hover:border-navy/40 hover:text-navy transition-colors">Recipes &amp; Food</button>
+                <!-- Clean Underline Category Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-sand-border pb-3" role="tablist" aria-label="Filter articles by category">
+                    <button onclick="filterBlog('all', this)" class="blog-tab filter-tab-clean active text-[12.5px] font-medium text-ink-secondary">All Stories</button>
+                    <button onclick="filterBlog('Digital Fabrication', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">Digital Fabrication</button>
+                    <button onclick="filterBlog('College Life', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">College Life</button>
+                    <button onclick="filterBlog('Creativity', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">Creativity</button>
+                    <button onclick="filterBlog('Personal Growth', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">Personal Growth</button>
+                    <button onclick="filterBlog('Books & Literature', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">Books &amp; Literature</button>
+                    <button onclick="filterBlog('Travel Diaries', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">Travel Diaries</button>
+                    <button onclick="filterBlog('Recipes & Food', this)" class="blog-tab filter-tab-clean text-[12.5px] font-medium text-ink-secondary">Recipes &amp; Food</button>
                 </div>
 
                 <!-- Articles Grid -->
-                <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                     <!-- Rendered dynamically via renderBlogs() -->
                 </div>
 
@@ -817,48 +1116,48 @@
         <!-- 7. CREATIVE INTERESTS: PHOTOGRAPHY & BAKING                               -->
         <!-- ========================================================================= -->
         <section id="creative" class="bg-surface border-b border-sand-border reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-20">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-24">
 
                 <!-- Photography Subsection -->
-                <div id="photography" class="scroll-mt-24 space-y-9">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-6">
-                        <div class="space-y-2.5 max-w-xl">
-                            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">06 — Creative Practice</span>
-                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-[1.15]">
+                <div id="photography" class="scroll-mt-24 space-y-12">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand-border pb-7">
+                        <div class="space-y-3 max-w-xl">
+                            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">06 — Creative Practice</span>
+                            <h2 class="font-serif text-3xl sm:text-[42px] font-semibold text-navy leading-[1.12] tracking-[-0.02em]">
                                 Photography — Through My Lens
                             </h2>
-                            <p class="text-sm text-ink-secondary leading-relaxed">
+                            <p class="text-[15px] text-ink-secondary leading-[1.8] font-light">
                                 A personal visual archive practicing deliberate observation through 35mm analog cameras, natural light, and candid composition.
                             </p>
                         </div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-muted">
                             Click any frame to enlarge
                         </span>
                     </div>
 
-                    <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
                         <!-- Rendered dynamically via renderPhotos() -->
                     </div>
                 </div>
 
                 <!-- Baking Subsection -->
-                <div id="baking" class="scroll-mt-24 space-y-9 pt-12 border-t border-sand-border">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-6">
-                        <div class="space-y-2.5 max-w-xl">
-                            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">Culinary Craft</span>
-                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-[1.15]">
+                <div id="baking" class="scroll-mt-24 space-y-12 pt-16 border-t border-sand-border">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand-border pb-7">
+                        <div class="space-y-3 max-w-xl">
+                            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">Culinary Craft</span>
+                            <h2 class="font-serif text-3xl sm:text-[42px] font-semibold text-navy leading-[1.12] tracking-[-0.02em]">
                                 Artisanal Baking — Baked With Love
                             </h2>
-                            <p class="text-sm text-ink-secondary leading-relaxed">
+                            <p class="text-[15px] text-ink-secondary leading-[1.8] font-light">
                                 Tested recipes and flavor explorations across cakes, cookies, sourdough, and pastry — an exercise in precision, patience, and iteration.
                             </p>
                         </div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-muted">
                             Tested Recipes &amp; Notes
                         </span>
                     </div>
 
-                    <div id="baking-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div id="baking-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
                         <!-- Rendered dynamically via renderBaking() -->
                     </div>
                 </div>
@@ -870,111 +1169,112 @@
         <!-- 8. SKILLS & COMPETENCIES                                                  -->
         <!-- ========================================================================= -->
         <section id="skills" class="bg-canvas border-b border-sand-border reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 space-y-12">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-16">
 
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-7">
-                    <div class="space-y-3 max-w-2xl">
-                        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">07 — Capabilities</span>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-[1.1]">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand-border pb-8">
+                    <div class="space-y-3.5 max-w-2xl">
+                        <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">07 — Capabilities</span>
+                        <h2 class="font-serif text-4xl sm:text-[52px] font-semibold text-navy leading-[1.06] tracking-[-0.02em]">
                             Skills &amp; Competencies
                         </h2>
-                        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        <p class="text-[15px] sm:text-base text-ink-secondary leading-[1.8] font-light">
                             An interdisciplinary foundation uniting accounting rigor, innovation technology, empirical research, and creative communication.
                         </p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-sand-border border border-sand-border rounded-sm overflow-hidden">
+                <!-- Three Open Editorial Columns (No heavy outer box) -->
+                <div data-stagger class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
                     <!-- Category 1: Commerce & Finance -->
-                    <div class="bg-surface p-8 sm:p-9 space-y-6">
-                        <div class="space-y-1.5">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand">01 · Domain</span>
-                            <h3 class="font-serif text-2xl font-semibold text-navy">Commerce &amp; Finance</h3>
+                    <div class="editorial-pillar space-y-7">
+                        <div class="space-y-2">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand">01 · Domain</span>
+                            <h3 class="font-serif text-[26px] font-semibold text-navy">Commerce &amp; Finance</h3>
                         </div>
-                        <ul class="space-y-3 text-sm text-ink-secondary">
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                        <ul class="text-sm text-ink-secondary">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Accounting</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Core</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Core</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Financial Analysis</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Core</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Core</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Bookkeeping</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Core</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Core</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Auditing Basics</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Foundation</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Foundation</span>
                             </li>
-                            <li class="flex items-center justify-between py-2">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/40 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Unit Economics</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Applied</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Applied</span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Category 2: Technology & Innovation -->
-                    <div class="bg-surface p-8 sm:p-9 space-y-6">
-                        <div class="space-y-1.5">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand">02 · Engineering</span>
-                            <h3 class="font-serif text-2xl font-semibold text-navy">Technology &amp; Innovation</h3>
+                    <div class="editorial-pillar space-y-7">
+                        <div class="space-y-2">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand">02 · Engineering</span>
+                            <h3 class="font-serif text-[26px] font-semibold text-navy">Technology &amp; Innovation</h3>
                         </div>
-                        <ul class="space-y-3 text-sm text-ink-secondary">
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                        <ul class="text-sm text-ink-secondary">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">AI in Business</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Applied</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Applied</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">IoT</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Prototyping</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Prototyping</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Rapid Prototyping</span>
-                                <span class="font-mono text-[10px] text-ink-muted">ProtoSem</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">ProtoSem</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Phygital Commerce</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Systems</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Systems</span>
                             </li>
-                            <li class="flex items-center justify-between py-2">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/40 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Digital Fabrication</span>
-                                <span class="font-mono text-[10px] text-ink-muted">RDWorks · 3D</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">RDWorks · 3D</span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Category 3: Research & Creativity -->
-                    <div class="bg-surface p-8 sm:p-9 space-y-6">
-                        <div class="space-y-1.5">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand">03 · Inquiry &amp; Craft</span>
-                            <h3 class="font-serif text-2xl font-semibold text-navy">Research &amp; Creativity</h3>
+                    <div class="editorial-pillar space-y-7">
+                        <div class="space-y-2">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand">03 · Inquiry &amp; Craft</span>
+                            <h3 class="font-serif text-[26px] font-semibold text-navy">Research &amp; Creativity</h3>
                         </div>
-                        <ul class="space-y-3 text-sm text-ink-secondary">
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                        <ul class="text-sm text-ink-secondary">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">MSME Research</span>
-                                <span class="font-mono text-[10px] text-ink-muted">4-Mo Study</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">4-Mo Study</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Data Analytics</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Insights</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Insights</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Blogging</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Editorial</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Editorial</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Photography</span>
-                                <span class="font-mono text-[10px] text-ink-muted">35mm Analog</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">35mm Analog</span>
                             </li>
-                            <li class="flex items-center justify-between py-2 border-b border-sand-border/60">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/80 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Baking</span>
-                                <span class="font-mono text-[10px] text-ink-muted">Artisanal</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Artisanal</span>
                             </li>
-                            <li class="flex items-center justify-between py-2">
+                            <li class="flex items-center justify-between py-3.5 border-b border-sand-border/40 transition-all duration-200 hover:pl-1.5 hover:border-navy/40">
                                 <span class="font-medium text-ink">Graphic Design</span>
-                                <span class="font-mono text-[10px] text-ink-muted">NPTEL</span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">NPTEL</span>
                             </li>
                         </ul>
                     </div>
@@ -986,93 +1286,94 @@
         <!-- ========================================================================= -->
         <!-- 9. CONTACT SECTION (EXECUTIVE DEEP NAVY BAND)                             -->
         <!-- ========================================================================= -->
-        <section id="contact" class="bg-navy text-white reveal-item">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <section id="contact" class="relative bg-navy text-white overflow-hidden reveal-item">
+            <div class="ambient-wash ambient-wash-navy" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
 
                     <!-- Left Column: Direct Channels -->
-                    <div class="lg:col-span-5 space-y-8">
+                    <div class="lg:col-span-5 space-y-9">
                         <div class="space-y-4">
-                            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sand block">08 — Contact</span>
-                            <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-[1.1] text-white">
+                            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-sand block">08 — Contact</span>
+                            <h2 class="font-serif text-4xl sm:text-[54px] font-semibold leading-[1.06] tracking-[-0.02em] text-white">
                                 Let's Connect.
                             </h2>
-                            <p class="text-sm sm:text-[15px] text-white/75 leading-[1.75] font-light">
+                            <p class="text-[15px] text-white/75 leading-[1.8] font-light max-w-md">
                                 Open to internships, corporate roles, research collaborations, innovation programmes, and meaningful professional conversations.
                             </p>
                         </div>
 
-                        <div class="space-y-5 pt-2">
-                            <div class="pb-5 border-b border-white/15">
-                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand mb-1.5">Professional Email</div>
-                                <a href="mailto:nandhinisiva299@gmail.com" class="text-base font-medium text-white hover:text-sand transition-colors break-all">
+                        <div class="space-y-6 pt-2">
+                            <div class="pb-6 border-b border-white/12">
+                                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand mb-2">Professional Email</div>
+                                <a href="mailto:nandhinisiva299@gmail.com" class="link-underline text-base font-medium text-white hover:text-sand transition-colors break-all">
                                     nandhinisiva299@gmail.com
                                 </a>
                             </div>
 
-                            <div class="pb-5 border-b border-white/15">
-                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand mb-1.5">LinkedIn Profile</div>
-                                <a href="https://linkedin.com/in/nandhini-sivakumar-1a2406321" target="_blank" rel="noopener noreferrer" class="text-base font-medium text-white hover:text-sand transition-colors break-all">
+                            <div class="pb-6 border-b border-white/12">
+                                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand mb-2">LinkedIn Profile</div>
+                                <a href="https://linkedin.com/in/nandhini-sivakumar-1a2406321" target="_blank" rel="noopener noreferrer" class="link-underline text-base font-medium text-white hover:text-sand transition-colors break-all">
                                     linkedin.com/in/nandhini-sivakumar-1a2406321
                                 </a>
                             </div>
 
-                            <div class="pb-5 border-b border-white/15">
-                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand mb-2">Resume &amp; Programme Assets</div>
-                                <div class="flex flex-wrap items-center gap-3">
-                                    <a href="resume.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-white text-navy text-xs font-semibold tracking-wide hover:bg-sand-tint transition-colors">
+                            <div class="pb-6 border-b border-white/12">
+                                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-sand mb-3">Resume &amp; Programme Assets</div>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <a href="resume.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-navy text-xs font-semibold tracking-[0.04em] uppercase hover:bg-sand-tint transition-all duration-300 hover:-translate-y-0.5">
                                         <span>Download Resume</span>
                                         <span aria-hidden="true">→</span>
                                     </a>
-                                    <a href="download.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-white/25 text-white/90 text-xs font-medium hover:border-white transition-colors">
+                                    <a href="download.pdf" target="_blank" rel="noopener noreferrer" class="link-underline text-white/85 text-xs font-mono uppercase tracking-[0.1em] hover:text-white transition-colors py-1">
                                         Curriculum PDF
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-white/65">
-                                <a href="zero-week.html" class="hover:text-white transition-colors">Zero Week Essay</a>
+                            <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono text-white/60 uppercase tracking-[0.08em]">
+                                <a href="zero-week.html" class="link-underline hover:text-white transition-colors">Zero Week Essay</a>
                                 <span aria-hidden="true">·</span>
-                                <a href="week-06.html" class="hover:text-white transition-colors">Week 06 Lab</a>
+                                <a href="week-06.html" class="link-underline hover:text-white transition-colors">Week 06 Lab</a>
                                 <span aria-hidden="true">·</span>
                                 <span>PRICE ProtoSem · 21 Weeks</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Column: Clean Contact Form -->
+                    <!-- Right Column: Clean Minimalist Contact Form -->
                     <div class="lg:col-span-7">
-                        <form onsubmit="handleContactSubmit(event)" class="bg-surface text-ink rounded-sm p-7 sm:p-10 shadow-elevated space-y-5">
-                            <div class="space-y-1 pb-2 border-b border-sand-border">
-                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-navy">Send a Message</h3>
-                                <p class="text-xs text-ink-muted">Please include context for your inquiry and I will respond promptly.</p>
+                        <form onsubmit="handleContactSubmit(event)" class="bg-surface text-ink p-8 sm:p-12 shadow-elevated space-y-7">
+                            <div class="space-y-1.5 pb-4 border-b border-sand-border">
+                                <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-navy">Send a Message</h3>
+                                <p class="text-xs text-ink-muted font-light">Please include context for your inquiry and I will respond promptly.</p>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div class="space-y-1.5">
-                                    <label for="contact-name" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Your Name</label>
-                                    <input id="contact-name" type="text" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-sand-border text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-navy text-sm transition-colors">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                                <div class="space-y-1">
+                                    <label for="contact-name" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">Your Name</label>
+                                    <input id="contact-name" type="text" required placeholder="Full name" class="editorial-input w-full py-2.5 text-ink placeholder:text-ink-muted/50 text-sm">
                                 </div>
-                                <div class="space-y-1.5">
-                                    <label for="contact-email" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Your Email</label>
-                                    <input id="contact-email" type="email" required placeholder="you@organization.com" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-sand-border text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-navy text-sm transition-colors">
+                                <div class="space-y-1">
+                                    <label for="contact-email" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">Your Email</label>
+                                    <input id="contact-email" type="email" required placeholder="you@organization.com" class="editorial-input w-full py-2.5 text-ink placeholder:text-ink-muted/50 text-sm">
                                 </div>
                             </div>
 
-                            <div class="space-y-1.5">
-                                <label for="contact-subject" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Subject</label>
-                                <input id="contact-subject" type="text" required placeholder="Internship, Research Collaboration, or General Inquiry" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-sand-border text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-navy text-sm transition-colors">
+                            <div class="space-y-1">
+                                <label for="contact-subject" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">Subject</label>
+                                <input id="contact-subject" type="text" required placeholder="Internship, Research Collaboration, or General Inquiry" class="editorial-input w-full py-2.5 text-ink placeholder:text-ink-muted/50 text-sm">
                             </div>
 
-                            <div class="space-y-1.5">
-                                <label for="contact-message" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Message</label>
-                                <textarea id="contact-message" rows="4" required placeholder="Write your message here..." class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-sand-border text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-navy text-sm transition-colors resize-y"></textarea>
+                            <div class="space-y-1">
+                                <label for="contact-message" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">Message</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Write your message here..." class="editorial-input w-full py-2.5 text-ink placeholder:text-ink-muted/50 text-sm resize-y"></textarea>
                             </div>
 
-                            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-sm bg-navy text-white text-sm font-medium tracking-wide hover:bg-navy-deep transition-colors">
+                            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <button type="submit" class="btn-primary inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-navy text-white text-xs font-medium uppercase tracking-[0.06em]">
                                     <span>Send Message</span>
-                                    <span aria-hidden="true">→</span>
+                                    <span class="btn-arrow" aria-hidden="true">→</span>
                                 </button>
                                 <span class="text-[11px] text-ink-muted font-mono">Or email directly at nandhinisiva299@gmail.com</span>
                             </div>
@@ -1086,26 +1387,28 @@
     </main>
 
     <!-- ========================================================================= -->
-    <!-- FOOTER                                                                    -->
+    <!-- POLISHED EDITORIAL FOOTER                                                 -->
     <!-- ========================================================================= -->
     <footer class="bg-canvas border-t border-sand-border">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="text-center md:text-left">
-                <div class="font-serif text-lg font-semibold text-navy">Nandhini Sivakumar<span class="text-sand">.</span></div>
-                <p class="text-xs text-ink-muted mt-0.5 font-mono">&copy; 2026 Nandhini Sivakumar · Innovation Engineer Trainee · PRICE ProtoSem</p>
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-14 sm:py-16 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-sand-border/80">
+                <div class="text-center md:text-left space-y-1.5">
+                    <div class="font-serif text-2xl sm:text-[26px] font-semibold tracking-[-0.015em] text-navy">Nandhini Sivakumar<span class="text-sand">.</span></div>
+                    <p class="text-[11px] text-ink-muted font-mono tracking-[0.04em]">&copy; 2026 Nandhini Sivakumar · Innovation Engineer Trainee · PRICE ProtoSem</p>
+                </div>
+                <nav aria-label="Footer Navigation" class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2.5 text-[12.5px] font-medium text-ink-secondary">
+                    <a href="#home" class="link-underline hover:text-navy transition-colors">Home</a>
+                    <a href="#about" class="link-underline hover:text-navy transition-colors">About</a>
+                    <a href="#experience" class="link-underline hover:text-navy transition-colors">Experience</a>
+                    <a href="#projects" class="link-underline hover:text-navy transition-colors">Projects</a>
+                    <a href="#academics" class="link-underline hover:text-navy transition-colors">Academics</a>
+                    <a href="#blog" class="link-underline hover:text-navy transition-colors">Blog</a>
+                    <a href="#skills" class="link-underline hover:text-navy transition-colors">Skills</a>
+                    <a href="resume.html" class="link-underline hover:text-navy transition-colors">Resume</a>
+                    <a href="zero-week.html" class="link-underline hover:text-navy transition-colors">Zero Week</a>
+                    <a href="download.pdf" target="_blank" rel="noopener noreferrer" class="link-underline hover:text-navy transition-colors">PDF Guide</a>
+                </nav>
             </div>
-            <nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-ink-secondary">
-                <a href="#home" class="hover:text-navy transition-colors">Home</a>
-                <a href="#about" class="hover:text-navy transition-colors">About</a>
-                <a href="#experience" class="hover:text-navy transition-colors">Experience</a>
-                <a href="#projects" class="hover:text-navy transition-colors">Projects</a>
-                <a href="#academics" class="hover:text-navy transition-colors">Academics</a>
-                <a href="#blog" class="hover:text-navy transition-colors">Blog</a>
-                <a href="#skills" class="hover:text-navy transition-colors">Skills</a>
-                <a href="resume.html" class="hover:text-navy transition-colors">Resume</a>
-                <a href="zero-week.html" class="hover:text-navy transition-colors">Zero Week</a>
-                <a href="download.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">PDF Guide</a>
-            </nav>
         </div>
     </footer>
 
@@ -1430,37 +1733,38 @@
                 return w.phase === parseInt(phaseFilter, 10);
             });
 
-            filtered.forEach(item => {
+            filtered.forEach((item, idx) => {
                 const card = document.createElement('button');
                 card.type = 'button';
                 const isPublished = item.isPublished;
 
-                card.className = `text-left p-4 rounded-sm border transition-all duration-200 flex flex-col justify-between min-h-[126px] group ${
+                card.className = `card-appear text-left pt-4 pb-3 border-t transition-all duration-300 flex flex-col justify-between min-h-[126px] group ${
                     isPublished
-                        ? 'bg-surface border-navy/40 hover:border-navy shadow-subtle hover:shadow-card'
-                        : 'bg-surface border-sand-border hover:border-navy/35 hover:bg-sand-tint/25'
+                        ? 'border-t-2 border-navy hover:bg-surface/80 px-3 -mx-1 shadow-subtle'
+                        : 'border-sand-border hover:border-navy/60 hover:-translate-y-0.5'
                 }`;
+                card.style.animationDelay = `${Math.min(idx * 25, 280)}ms`;
                 card.onclick = () => openWeekModal(item.week);
 
                 card.innerHTML = `
                     <div class="w-full">
                         <div class="flex items-center justify-between gap-2 font-mono text-[10px] mb-2.5">
-                            <span class="font-medium tracking-[0.1em] ${isPublished ? 'text-navy' : 'text-ink-muted'}">${item.label}</span>
-                            <span class="px-1.5 py-0.5 rounded-sm text-[9px] uppercase tracking-[0.1em] ${
+                            <span class="font-medium tracking-[0.12em] ${isPublished ? 'text-navy' : 'text-ink-muted'}">${item.label}</span>
+                            <span class="text-[9.5px] uppercase tracking-[0.12em] ${
                                 isPublished
-                                    ? 'bg-navy text-white'
-                                    : 'bg-stone text-ink-muted'
+                                    ? 'text-navy font-semibold'
+                                    : 'text-ink-muted/80'
                             }">
                                 ${isPublished ? 'Published' : 'P' + item.phase}
                             </span>
                         </div>
-                        <h4 class="font-serif text-[15px] font-semibold text-navy group-hover:text-navy-light leading-snug line-clamp-2">
+                        <h4 class="font-serif text-[16px] font-semibold text-navy group-hover:text-navy-light leading-snug line-clamp-2 transition-colors">
                             ${item.title}
                         </h4>
                     </div>
-                    <div class="w-full mt-4 pt-2.5 border-t border-sand-border/70 flex items-center justify-between font-mono text-[10px] ${isPublished ? 'text-navy font-medium' : 'text-ink-muted'}">
+                    <div class="w-full mt-5 pt-2 flex items-center justify-between font-mono text-[10px] ${isPublished ? 'text-navy font-medium' : 'text-ink-muted'}">
                         <span>${isPublished ? 'Read Story' : 'Sprint Details'}</span>
-                        <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+                        <span class="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true">→</span>
                     </div>
                 `;
                 container.appendChild(card);
@@ -1469,13 +1773,11 @@
 
         function filterPhase(phase) {
             document.querySelectorAll('.phase-tab').forEach(btn => {
-                btn.classList.remove('bg-navy', 'text-white', 'border-navy', 'active');
-                btn.classList.add('bg-surface', 'text-ink-secondary', 'border-sand-border');
+                btn.classList.remove('active');
             });
             const activeBtn = document.getElementById(`phase-tab-${phase}`);
             if (activeBtn) {
-                activeBtn.classList.add('bg-navy', 'text-white', 'border-navy', 'active');
-                activeBtn.classList.remove('bg-surface', 'text-ink-secondary', 'border-sand-border');
+                activeBtn.classList.add('active');
             }
             renderWeeks(phase);
         }
@@ -1490,32 +1792,34 @@
                 return post.category === filterCategory;
             });
 
-            filtered.forEach(post => {
+            filtered.forEach((post, idx) => {
                 const card = document.createElement('article');
-                card.className = 'bg-surface border border-sand-border rounded-sm overflow-hidden flex flex-col justify-between group hover:border-navy/35 hover:shadow-card transition-all duration-200';
+                card.className = 'card-appear flex flex-col justify-between group border-b border-sand-border pb-6 transition-transform duration-300 hover:-translate-y-0.5';
+                card.style.animationDelay = `${Math.min(idx * 55, 300)}ms`;
                 card.innerHTML = `
                     <div>
-                        <button type="button" onclick="openArticleModal(${post.id})" class="block w-full aspect-[16/10] overflow-hidden bg-stone cursor-pointer text-left" aria-label="Read ${post.title}">
-                            <img src="${post.image}" alt="${post.title}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500">
+                        <button type="button" onclick="openArticleModal(${post.id})" class="relative block w-full aspect-[16/10] overflow-hidden bg-stone cursor-pointer text-left mb-5" aria-label="Read ${post.title}">
+                            <img src="${post.image}" alt="${post.title}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.05] transition-transform duration-[800ms] ease-out">
+                            <span class="absolute inset-0 bg-navy-deep/0 group-hover:bg-navy-deep/10 transition-colors duration-500" aria-hidden="true"></span>
                         </button>
-                        <div class="p-6 space-y-3">
-                            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
                                 <span class="text-sand font-medium">${post.category}</span>
                                 <span class="text-ink-muted">${post.readTime}</span>
                             </div>
-                            <h3 class="font-serif text-xl font-semibold text-navy group-hover:text-navy-light transition-colors leading-snug line-clamp-2 cursor-pointer" onclick="openArticleModal(${post.id})">
+                            <h3 class="font-serif text-[21px] font-semibold text-navy group-hover:text-navy-light transition-colors leading-[1.28] line-clamp-2 cursor-pointer" onclick="openArticleModal(${post.id})">
                                 ${post.title}
                             </h3>
-                            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-3">
+                            <p class="text-sm text-ink-secondary leading-[1.75] font-light line-clamp-3">
                                 ${post.desc}
                             </p>
                         </div>
                     </div>
-                    <div class="px-6 py-4 border-t border-sand-border/80 flex items-center justify-between">
+                    <div class="pt-5 mt-auto flex items-center justify-between">
                         <span class="font-mono text-[11px] text-ink-muted">${post.date}</span>
-                        <button type="button" onclick="openArticleModal(${post.id})" class="text-xs font-medium text-navy hover:text-sand transition-colors inline-flex items-center gap-1">
+                        <button type="button" onclick="openArticleModal(${post.id})" class="link-underline text-xs font-medium text-navy hover:text-sand transition-colors inline-flex items-center gap-1">
                             <span>Read More</span>
-                            <span aria-hidden="true">→</span>
+                            <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
                         </button>
                     </div>
                 `;
@@ -1525,13 +1829,11 @@
 
         function filterBlog(category, clickedBtn) {
             document.querySelectorAll('.blog-tab').forEach(t => {
-                t.classList.remove('bg-navy', 'text-white', 'border-navy', 'active');
-                t.classList.add('bg-surface', 'text-ink-secondary', 'border-sand-border');
+                t.classList.remove('active');
             });
             const btn = clickedBtn || (typeof event !== 'undefined' && event ? event.currentTarget : null);
             if (btn) {
-                btn.classList.add('bg-navy', 'text-white', 'border-navy', 'active');
-                btn.classList.remove('bg-surface', 'text-ink-secondary', 'border-sand-border');
+                btn.classList.add('active');
             }
             renderBlogs(category);
         }
@@ -1544,18 +1846,19 @@
             PHOTO_GALLERY.forEach(photo => {
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = 'bg-canvas border border-sand-border rounded-sm p-2.5 text-left group hover:border-navy/40 hover:shadow-card transition-all duration-200 cursor-pointer';
+                card.className = 'text-left group cursor-pointer pb-4 border-b border-sand-border/80 transition-colors hover:border-navy/40';
                 card.onclick = () => openPhotoLightbox(photo.id);
                 card.innerHTML = `
-                    <div class="aspect-[4/3] overflow-hidden bg-stone mb-3">
-                        <img src="${photo.img}" alt="${photo.title}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone mb-4">
+                        <img src="${photo.img}" alt="${photo.title}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.05] transition-transform duration-[850ms] ease-out">
+                        <span class="absolute inset-0 bg-navy-deep/0 group-hover:bg-navy-deep/10 transition-colors duration-500" aria-hidden="true"></span>
                     </div>
-                    <div class="px-1 pb-1 space-y-1">
+                    <div class="space-y-1">
                         <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-serif text-[15px] font-medium text-navy truncate">${photo.title}</h3>
-                            <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted shrink-0">${photo.category}</span>
+                            <h3 class="font-serif text-[16px] font-medium text-navy truncate group-hover:text-navy-light transition-colors">${photo.title}</h3>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-sand shrink-0">${photo.category}</span>
                         </div>
-                        <p class="text-xs text-ink-secondary truncate">${photo.caption}</p>
+                        <p class="text-xs text-ink-secondary font-light truncate">${photo.caption}</p>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -1569,19 +1872,19 @@
 
             BAKING_GALLERY.forEach(item => {
                 const card = document.createElement('article');
-                card.className = 'bg-canvas border border-sand-border rounded-sm overflow-hidden flex flex-col justify-between group hover:border-navy/35 transition-colors';
+                card.className = 'flex flex-col justify-between group border-b border-sand-border/80 pb-5 hover:border-navy/40 transition-colors';
                 card.innerHTML = `
                     <div>
-                        <div class="aspect-[4/3] overflow-hidden bg-stone">
-                            <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500">
+                        <div class="aspect-[4/3] overflow-hidden bg-stone mb-4">
+                            <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.05] transition-transform duration-[850ms] ease-out">
                         </div>
-                        <div class="p-5 space-y-2">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-sand font-medium">${item.category}</span>
-                            <h3 class="font-serif text-lg font-semibold text-navy leading-snug">${item.title}</h3>
-                            <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">${item.desc}</p>
+                        <div class="space-y-2">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-sand font-medium">${item.category}</span>
+                            <h3 class="font-serif text-[19px] font-semibold text-navy leading-snug">${item.title}</h3>
+                            <p class="text-xs sm:text-[13.5px] text-ink-secondary leading-[1.7] font-light">${item.desc}</p>
                         </div>
                     </div>
-                    <div class="px-5 py-3 border-t border-sand-border/80 font-mono text-[10px] text-ink-muted tracking-[0.06em]">
+                    <div class="pt-4 mt-auto font-mono text-[10px] text-ink-muted tracking-[0.06em]">
                         Notes: ${item.notes}
                     </div>
                 `;
@@ -1749,8 +2052,38 @@
         function playSynthSound() {}
 
         // =========================================================================
-        // 7. SCROLL PROGRESS, ACTIVE NAV & REVEAL OBSERVER
+        // 7. SCROLL PROGRESS, SLIDING NAV INDICATOR, PARALLAX & REVEAL OBSERVER
         // =========================================================================
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+        let activeNavLink = null;
+        let parallaxTicking = false;
+
+        function moveNavIndicator(linkEl) {
+            const indicator = document.getElementById('nav-indicator');
+            const nav = document.getElementById('desktop-nav');
+            if (!indicator || !nav || !linkEl) return;
+            const navRect = nav.getBoundingClientRect();
+            const linkRect = linkEl.getBoundingClientRect();
+            if (linkRect.width === 0) return;
+            indicator.style.opacity = '1';
+            indicator.style.width = `${linkRect.width}px`;
+            indicator.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+        }
+
+        function updateParallax() {
+            parallaxTicking = false;
+            if (prefersReducedMotion || parallaxEls.length === 0) return;
+            const viewportH = window.innerHeight;
+            parallaxEls.forEach(el => {
+                const speed = parseFloat(el.dataset.parallax) || 0;
+                const rect = el.getBoundingClientRect();
+                const centerOffset = rect.top + rect.height / 2 - viewportH / 2;
+                const shift = Math.max(-36, Math.min(36, centerOffset * speed));
+                el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+            });
+        }
+
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1768,11 +2101,19 @@
                 }
             }
 
-            // Subtle shadow on sticky navbar when scrolled
             const navbar = document.getElementById('navbar');
             if (navbar) {
-                navbar.classList.toggle('shadow-subtle', scrollTop > 16);
+                navbar.classList.toggle('is-scrolled', scrollTop > 16);
             }
+
+            if (!parallaxTicking) {
+                parallaxTicking = true;
+                requestAnimationFrame(updateParallax);
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            if (activeNavLink) moveNavIndicator(activeNavLink);
         }, { passive: true });
 
         const revealObserver = new IntersectionObserver((entries) => {
@@ -1782,20 +2123,25 @@
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
 
-        // Highlight active navigation link while scrolling
+        // Highlight active navigation link and animate sliding indicator
         const navSections = ['home', 'about', 'experience', 'projects', 'academics', 'blog', 'skills', 'contact'];
         const navObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const id = entry.target.getAttribute('id');
                     document.querySelectorAll('.nav-link').forEach(link => {
-                        link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+                        const isMatch = link.getAttribute('href') === `#${id}`;
+                        link.classList.toggle('is-active', isMatch);
+                        if (isMatch) {
+                            activeNavLink = link;
+                            moveNavIndicator(link);
+                        }
                     });
                 }
             });
-        }, { rootMargin: '-40% 0px -55% 0px' });
+        }, { rootMargin: '-38% 0px -56% 0px' });
 
         // Initialize Everything on Load
         window.addEventListener('DOMContentLoaded', () => {
@@ -1814,6 +2160,27 @@
                 const section = document.getElementById(id);
                 if (section) navObserver.observe(section);
             });
+
+            // Smooth hover preview on desktop nav links
+            const desktopLinks = document.querySelectorAll('#desktop-nav .nav-link');
+            desktopLinks.forEach(link => {
+                link.addEventListener('mouseenter', () => moveNavIndicator(link));
+            });
+            const desktopNav = document.getElementById('desktop-nav');
+            if (desktopNav) {
+                desktopNav.addEventListener('mouseleave', () => {
+                    if (activeNavLink) moveNavIndicator(activeNavLink);
+                });
+            }
+
+            // Initialize indicator on Home link and compute initial parallax
+            const initialLink = document.querySelector('#desktop-nav .nav-link[href="#home"]');
+            if (initialLink) {
+                activeNavLink = initialLink;
+                initialLink.classList.add('is-active');
+                setTimeout(() => moveNavIndicator(initialLink), 120);
+            }
+            updateParallax();
         });
 
         // Keyboard Escape closes any open modal or mobile drawer
